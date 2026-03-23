@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>書籍登録</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 400px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background-color: #CCCCCC;
+    }
+    h2 { font-size: 18px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #EEEEEE"
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #000;
+      color: #fff;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h2>📚 積読を追加</h2>
+  <input id="title" type="text" placeholder="書籍名を入力" />
+  <button onclick="register()">Notionに登録する</button>
+  <div id="result"></div>
+
+  <script>
+    const WEBHOOK_URL = "https://hook.us2.make.com/8y6vs33cow05nqpkju1of6u1qhslkga7";
+
+    async function register() {
+      const title = document.getElementById("title").value.trim();
+      const result = document.getElementById("result");
+
+      if (!title) return alert("書籍名を入力してください");
+
+      result.style.color = "gray";
+      result.innerText = "登録中...";
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title })
+        });
+        result.style.color = "green";
+        result.innerText = `「${title}」をNotionに登録しました！`;
+        document.getElementById("title").value = "";
+      } catch (e) {
+        result.style.color = "red";
+        result.innerText = "エラーが発生しました。";
+      }
+    }
+  </script>
+</body>
+</html>
